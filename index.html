@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhishGuard</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>🎣 PhishGuard</h1><p>Don't take the bait! Learn to spot fake websites.</p></header><main>
+{% if score is not none %}
+<div class="card score"><b>{{ name }}, you scored {{ score }} / {{ quiz|length }}</b><br>
+{% if score == quiz|length %}🏆 Phishing Master!{% elif score >= 5 %}🕵️ Sharp Detective!{% else %}🐟 Careful, you might get hooked!{% endif %}</div>
+<div class="card">{% for url, answer, why in quiz %}<p><span class="url">{{ url }}</span><br><b>{{ answer }}</b>: {{ why }}</p>{% endfor %}</div>
+<p><a href="/">🔁 Play again</a></p>
+{% endif %}
+<h2>👀 Real vs Phishing</h2>
+<p>These websites are made up for practice.</p>
+<h3>🏦 Bank</h3><div class="row"><div class="card real"><b>✅ Real</b><p class="url">https://www.mybank.example</p><p>Official domain, no pressure.</p></div><div class="card fake"><b>🚨 Phishing</b><p class="url">http://mybank.verify-kyc.example</p><p>Panic message asking for your OTP.</p></div></div>
+<h3>🛒 Shopping</h3><div class="row"><div class="card real"><b>✅ Real</b><p class="url">https://www.shopkart.example</p><p>Official domain, no pressure.</p></div><div class="card fake"><b>🚨 Phishing</b><p class="url">http://shopkart-mega-sale.example</p><p>90% off that ends in minutes.</p></div></div>
+<h3>📦 Parcel</h3><div class="row"><div class="card real"><b>✅ Real</b><p class="url">https://www.fastpost.example/track</p><p>Official domain, no pressure.</p></div><div class="card fake"><b>🚨 Phishing</b><p class="url">http://fastpost.parcel-fee.example</p><p>Asks a small fee to release a parcel.</p></div></div>
+<h3>🎓 College</h3><div class="row"><div class="card real"><b>✅ Real</b><p class="url">https://portal.mycollege.example</p><p>Official domain, no pressure.</p></div><div class="card fake"><b>🚨 Phishing</b><p class="url">http://mycollege-scholarship.example</p><p>Scholarship that needs your password.</p></div></div>
+<div class="card"><h2>💡 Safety tips</h2><p>🔎 Check the domain just before the first single slash.<br>🔒 HTTPS alone does not mean a site is genuine.<br>🤫 Never share your OTP or PIN.<br>📞 Lost money in India? Call <b>1930</b> or visit cybercrime.gov.in.</p></div>
+<div class="card"><h2>🔍 Link checker</h2>
+<p>Paste a link to see its suspicious parts in red. Do not paste private links.</p>
+<input id="link" placeholder="http://mybank.verify-kyc.example/login" aria-label="Link to check">
+<p id="marked" class="url"></p><ul id="reasons"></ul></div>
+<script src="/static/checker.js"></script>
+<h2>🎮 Quiz: real or phishing?</h2>
+<form method="post" action="/">
+<p>Your name: <input name="name" maxlength="40" required></p>
+{% for url, answer, why in quiz %}<fieldset><p class="url">{{ loop.index }}. {{ url }}</p>
+<label><input type="radio" name="q{{ loop.index }}" value="Real" required> ✅ Real</label>
+<label><input type="radio" name="q{{ loop.index }}" value="Phishing"> 🚨 Phishing</label></fieldset>{% endfor %}
+<button>Check my score</button>
+</form>
+<p><a href="/results">📊 View saved scores</a></p>
+</main></body></html>

@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PhishGuard</title><link rel="stylesheet" href="/static/style.css"></head><body>
+<header><h1>🎣 PhishGuard</h1><p>Don't take the bait! Learn to spot fake websites.</p></header><main>
+<h2>📊 Saved scores</h2>
+<table><tr><th>Name</th><th>Score</th></tr>
+{% for name, score in rows %}<tr><td>{{ name }}</td><td>{{ score }}</td></tr>{% endfor %}</table>
+<p><a href="/">⬅ Back</a></p>
+</main></body></html>
